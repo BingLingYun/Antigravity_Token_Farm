@@ -46,7 +46,7 @@ test('distribution is self-contained and excludes preview logs, data and SDK', (
   assert.match(readFileSync(new URL('skills/token-farm/SKILL.md', dist), 'utf8'), /sidecar:\/\/antigravity-token-farm\/token_farm\//);
   assert.deepEqual(readFileSync(new URL('vendor/token-monitor.mjs', root)), readFileSync(new URL('../vendor/token-monitor/token-monitor.mjs', import.meta.url)));
   assert.equal(createHash('sha256').update(readFileSync(new URL('vendor/token-monitor.mjs', root))).digest('hex'), '103e03277b320cbf93f1aa810c6fdb458d43575d257669295a20ce2bc438f126', 'Preserve upstream parser bytes, including line endings');
-  const previewPaths = [...readFileSync(new URL('README.md', dist), 'utf8').matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map(match => match[1]);
+  const previewPaths = [...readFileSync(new URL('README.md', dist), 'utf8').matchAll(/!\[[^\]]*\]\(([^)]+)\)|<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1] || match[2]);
   assert.equal(previewPaths.length, 2);
   for (const path of previewPaths) {
     assert.ok(files.includes(path), `README image is missing from distribution: ${path}`);

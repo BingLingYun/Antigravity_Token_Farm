@@ -29,6 +29,7 @@ writeFileSync(join(sidecar, 'farm.css'), readFileSync(join(sidecar, 'farm.css'),
 // Source README paths are relative to the repository; installed assets live at the plugin root.
 const readme = readFileSync(join(root, 'README.md'), 'utf8')
   .replaceAll('](plugin/assets/', '](assets/')
+  .replaceAll('src="plugin/assets/', 'src="assets/')
   .replace(/\n<!-- repository-only:start -->[\s\S]*?<!-- repository-only:end -->\n/g, '\n');
 writeFileSync(join(target, 'README.md'), readme);
 cpSync(join(root, 'LICENSE'), join(target, 'LICENSE'));
