@@ -22,12 +22,11 @@ $node = (Resolve-Path -LiteralPath $NodePath).Path
 $nodeVersion = & $node --version
 if ($LASTEXITCODE -ne 0 -or $nodeVersion -notmatch '^v(\d+)\.' -or [int]$Matches[1] -lt 18) { throw 'Node.js 18 or later is required.' }
 $files = @(
-  'plugin.json', 'README.md', 'LICENSE', 'NOTICE.md', 'install.ps1', 'assets\logo.svg', 'skills\token-farm\SKILL.md',
+  'plugin.json', 'README.md', 'LICENSE', 'install.ps1', 'assets\logo.svg', 'skills\token-farm\SKILL.md',
   'assets\preview-farm.png', 'assets\preview-collection.png',
   'sidecars\token_farm\sidecar.json', 'sidecars\token_farm\package.json', 'sidecars\token_farm\main.mjs',
   'sidecars\token_farm\routes.mjs', 'sidecars\token_farm\usage.mjs', 'sidecars\token_farm\index.html',
-  'sidecars\token_farm\farm.js', 'sidecars\token_farm\farm.css', 'sidecars\token_farm\plants.js',
-  'sidecars\token_farm\vendor\token-monitor.mjs', 'sidecars\token_farm\vendor\LICENSE', 'sidecars\token_farm\vendor\NOTICE.md'
+  'sidecars\token_farm\farm.js', 'sidecars\token_farm\farm.css', 'sidecars\token_farm\plants.js'
 )
 foreach ($file in $files) { if (-not (Test-Path -LiteralPath (Join-Path $source $file) -PathType Leaf)) { throw "Package is incomplete: $file" } }
 if (Test-Path -LiteralPath $target) {
@@ -74,4 +73,4 @@ $tempConfig = Join-Path $configDir ('token-farm-config-' + $stamp + '.tmp')
 Move-Item -LiteralPath $tempConfig -Destination $configFile -Force
 Write-Output "Installed: $target"
 Write-Output "Backup: $backupRoot"
-Write-Output 'Open Antigravity > conversation menu > Extensions > Token Farm.'
+Write-Output 'Open Token Farm > UI Plugins > Open in Side Pane in Antigravity.'

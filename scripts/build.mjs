@@ -1,12 +1,17 @@
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const target = join(root, 'dist', 'antigravity-token-farm');
 const sidecar = join(target, 'sidecars', 'token_farm');
 const webview = join(root, 'src', 'webview');
-const vendor = join(root, 'vendor', 'token-monitor');
+if (!target.startsWith(root + sep)) throw new Error('Build target is outside the project.');
+for (const path of [join(root, 'dist'), target]) {
+  if (existsSync(path) && lstatSync(path).isSymbolicLink()) throw new Error('Build output must not be a linked directory.');
+}
+// Rebuild generated output so files removed from the source cannot survive in a package.
+rmSync(target, { recursive: true, force: true });
 mkdirSync(sidecar, { recursive: true });
 const pluginFiles = [
   'plugin.json', 'assets/logo.svg', 'assets/preview-farm.png', 'assets/preview-collection.png',
@@ -19,8 +24,6 @@ for (const file of pluginFiles) {
 }
 for (const name of ['farm.js', 'farm.css', 'plants.js']) cpSync(join(webview, name), join(sidecar, name));
 cpSync(join(root, 'src', 'usage.mjs'), join(sidecar, 'usage.mjs'));
-mkdirSync(join(sidecar, 'vendor'), { recursive: true });
-for (const name of ['token-monitor.mjs', 'LICENSE', 'NOTICE.md']) cpSync(join(vendor, name), join(sidecar, 'vendor', name));
 let html = readFileSync(join(webview, 'index.html'), 'utf8');
 html = html.replace('</head>', '<script src="/preload.js"></script></head>');
 writeFileSync(join(sidecar, 'index.html'), html);
@@ -33,6 +36,5 @@ const readme = readFileSync(join(root, 'README.md'), 'utf8')
   .replace(/\n<!-- repository-only:start -->[\s\S]*?<!-- repository-only:end -->\n/g, '\n');
 writeFileSync(join(target, 'README.md'), readme);
 cpSync(join(root, 'LICENSE'), join(target, 'LICENSE'));
-cpSync(join(root, 'NOTICE.md'), join(target, 'NOTICE.md'));
 cpSync(join(root, 'scripts', 'install.ps1'), join(target, 'install.ps1'));
 console.log(target);

@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 if (process.platform !== 'win32') {
-  console.error('Packaging requires Windows PowerShell. Build and test are available on all supported platforms.');
+  console.error('Packaging requires Windows PowerShell. Run npm run build to build the plugin directory on other platforms.');
   process.exit(1);
 }
 

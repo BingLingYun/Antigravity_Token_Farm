@@ -34,26 +34,24 @@ powershell -NoProfile -File .\install.ps1
 
 ## 统计与隐私
 
-插件会自动汇总本地 Antigravity 记录中的 Token 用量，覆盖当前设备的全部对话。每日统计采用北京时间，总量为 **In + Cache + Out**。
+插件会自动汇总当前 Antigravity 配置下各个对话的本地 Token 记录。每日统计采用北京时间，总量为 **In + Cache + Out**。
 
 数据读取与统计均在本地完成，无需配置 API Key，不会上传使用记录。
 
 ## 开源许可
 
-本项目采用 [Apache-2.0](LICENSE) 许可证，第三方组件声明见 [NOTICE](NOTICE.md)。
+本项目采用 [Apache-2.0](LICENSE) 许可证。
 
 <!-- repository-only:start -->
-## 源码开发
+## 从源码构建
 
 项目使用原生 JavaScript，无需安装额外的 npm 依赖。克隆或解压源码后，在项目根目录运行：
 
 ```powershell
-npm test                 # 构建并运行检查
-npm run preview          # 在浏览器中预览
+npm run build            # 构建插件目录
 npm run package          # 生成 Windows 插件安装包
 ```
 
 安装包输出到 `dist/`。源码可通过 GitHub 的 **Code → Download ZIP** 下载，解压后运行上述命令即可构建插件。
 
-目录结构、开发流程见 [开发说明](docs/development.md)，统计定义见 [数据说明](docs/data.md)。
 <!-- repository-only:end -->
