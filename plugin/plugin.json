@@ -1,0 +1,8 @@
+{
+  "name": "antigravity-token-farm",
+  "displayName": "Token Farm",
+  "version": "1.0.0",
+  "description": "将每天的 Token 用量种成像素农场，收集 100 种植物，并查看模型用量与实时请求。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": ["打开 Token Farm 农场", "查看我的植物图鉴"]
+}

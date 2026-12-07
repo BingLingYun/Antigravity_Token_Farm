@@ -1,0 +1,45 @@
+name: Check and package
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [18, 22]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Build and test
+        run: npm test
+      - name: Verify Windows installation
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./tests/install.test.ps1
+      - name: Verify clean source packaging
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./tests/source-package.test.ps1
+      - name: Package plugin and clean source
+        if: runner.os == 'Windows' && matrix.node == 22
+        shell: powershell
+        run: |
+          ./scripts/package.ps1
+          ./scripts/package-source.ps1
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows' && matrix.node == 22
+        with:
+          name: token-farm-packages
+          path: dist/*.zip
+          if-no-files-found: error

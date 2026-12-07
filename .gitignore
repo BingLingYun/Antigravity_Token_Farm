@@ -1,0 +1,31 @@
+# Local development state and historical work
+.local/
+.superpowers/
+.test-runtime/
+**/.runtime/
+docs/prototypes/
+docs/superpowers/
+.codex/
+.agents/
+
+# Generated packages and dependencies
+dist/
+github-ready/
+node_modules/
+coverage/
+*.log
+*.tmp
+
+# Credentials and local editor settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

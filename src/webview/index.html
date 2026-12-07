@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Token Farm · 我的农场</title>
+  <link rel="stylesheet" href="/farm.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <a class="brand" href="/" aria-label="Token Farm 首页">
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21V10M12 14C5 15 3 10 4 6c5 0 8 3 8 8ZM12 10c0-5 4-7 8-7 0 6-3 9-8 9"/>
+          </svg>
+        </span>
+        <span>Token <b>Farm</b></span>
+      </a>
+    </header>
+
+    <div class="toolbar">
+      <nav class="page-tabs" aria-label="面板视图">
+        <button id="farm-tab" class="active" aria-pressed="true">农场</button>
+        <button id="collection-tab" aria-pressed="false">图鉴</button>
+      </nav>
+      <nav class="range-tabs" aria-label="统计周期">
+        <button data-range="today" aria-pressed="false">今日</button>
+        <button data-range="7d" aria-pressed="false">7 天</button>
+        <button data-range="30d" class="active" aria-pressed="true">30 天</button>
+        <button data-range="all" aria-pressed="false">全部</button>
+      </nav>
+      <p id="collection-info" class="collection-progress" hidden>已收集 — / 100</p>
+    </div>
+
+    <div id="error" class="error-banner" role="status" hidden></div>
+
+    <section class="summary-grid" aria-label="所选周期统计">
+      <article class="summary-card primary">
+        <div class="stat-label">
+          <span id="total-label">近 30 天用量</span>
+          <span class="unit">TOKENS</span>
+        </div>
+        <div class="stat-number" id="total">—</div>
+        <div class="stat-meta" id="calls">正在读取本地记录</div>
+        <div class="mini-mix" id="period-mix" aria-hidden="true"></div>
+      </article>
+      <article class="summary-card">
+        <div class="stat-label">
+          <span>种下的作物</span>
+          <span class="card-badge-icon" aria-hidden="true"><span class="leaf-symbol">♧</span></span>
+        </div>
+        <div class="stat-number"><span id="planted">—</span><span class="stat-unit">株</span></div>
+        <div class="stat-meta"><span id="collected">— 种植物</span><span class="dot-separator">·</span><span id="cache-summary">缓存 —</span></div>
+      </article>
+    </section>
+
+    <div id="farm-view">
+      <section class="garden-card" aria-label="每日作物农场">
+        <div class="section-top">
+          <div class="period-nav">
+            <button id="prev" class="small-icon" aria-label="查看更早日期">‹</button>
+            <span id="period-label">加载中</span>
+            <button id="next" class="small-icon" aria-label="查看较新日期">›</button>
+          </div>
+        </div>
+
+        <div class="garden-scene">
+          <svg id="garden" viewBox="68 56 770 522" aria-label="每日作物，悬停或点击查看用量">
+            <defs>
+              <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e4efe0" stop-opacity=".95"/>
+                <stop offset="55%" stop-color="#eff5e7" stop-opacity=".45"/>
+                <stop offset="100%" stop-color="#edf2e2" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="sun-halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f7e29a" stop-opacity=".75"/>
+                <stop offset="48%" stop-color="#f4e4a9" stop-opacity=".35"/>
+                <stop offset="100%" stop-color="#f4e4a9" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="island-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c3cf95"/>
+                <stop offset="55%" stop-color="#b8c68b"/>
+                <stop offset="100%" stop-color="#abc07f"/>
+              </linearGradient>
+              <linearGradient id="cliff-left-soil" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ab8e65"/>
+                <stop offset="100%" stop-color="#937650"/>
+              </linearGradient>
+              <linearGradient id="cliff-right-soil" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8c704c"/>
+                <stop offset="100%" stop-color="#735a3b"/>
+              </linearGradient>
+              <linearGradient id="soil-active-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ca9f6d"/>
+                <stop offset="100%" stop-color="#b08454"/>
+              </linearGradient>
+              <linearGradient id="soil-empty-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c2cc9b"/>
+                <stop offset="100%" stop-color="#aebc86"/>
+              </linearGradient>
+              <radialGradient id="thrive-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fae287" stop-opacity=".72"/>
+                <stop offset="65%" stop-color="#f2cd67" stop-opacity=".22"/>
+                <stop offset="100%" stop-color="#f2cd67" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="grass" width="36" height="30" patternUnits="userSpaceOnUse">
+                <path d="m6 15 2-4 2 4m16 8 2-3.5 2 3.5" fill="none" stroke="#9ab074" stroke-width="1.05" opacity=".45"/>
+                <circle cx="29" cy="10" r=".9" fill="#d9e3ad" opacity=".65"/>
+                <circle cx="13" cy="24" r=".8" fill="#8fa76a" opacity=".38"/>
+              </pattern>
+              <filter id="shadow" x="-15%" y="-25%" width="130%" height="160%">
+                <feGaussianBlur stdDeviation="10"/>
+              </filter>
+              <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <rect x="55" y="56" width="795" height="320" fill="url(#sky-grad)"/>
+            <circle cx="746" cy="96" r="68" fill="url(#sun-halo)"/>
+            <circle cx="746" cy="96" r="24" fill="#f2d982" opacity=".78"/>
+            <circle cx="746" cy="96" r="16" fill="#fcf2c4" opacity=".92"/>
+
+            <g class="cloud cloud-a">
+              <path d="M98 106h112v6H98z" fill="#e3ead6" opacity=".82"/>
+              <path d="M97 99h25V86h33v-8h30v13h22v16H97z" fill="#fffef7" opacity=".9"/>
+            </g>
+            <g class="cloud cloud-b">
+              <path d="M652 98h110v6H652z" fill="#e3ead6" opacity=".78"/>
+              <path d="M651 91h23V77h30V67h29v14h27v18H651z" fill="#fffef7" opacity=".88"/>
+            </g>
+
+            <ellipse cx="450" cy="458" rx="342" ry="76" fill="#99a880" opacity=".24" filter="url(#shadow)"/>
+
+            <g class="island-base">
+              <path d="M79 341 451 541v22L79 363Z" fill="url(#cliff-left-soil)"/>
+              <path d="M451 541 821 340v22L451 563Z" fill="url(#cliff-right-soil)"/>
+              <g fill="#7b6141" opacity=".32">
+                <rect x="132" y="380" width="14" height="5" rx="1"/>
+                <rect x="218" y="426" width="18" height="5" rx="1"/>
+                <rect x="342" y="491" width="15" height="5" rx="1"/>
+                <rect x="538" y="502" width="16" height="5" rx="1"/>
+                <rect x="698" y="415" width="14" height="5" rx="1"/>
+              </g>
+              <path d="M75 330 451 530v12L75 342Z" fill="#94ab6c"/>
+              <path d="M451 530 825 329v12L451 542Z" fill="#7b9358"/>
+              <path d="M75 330 442 132 825 329 451 530Z" fill="url(#island-top)"/>
+              <path d="M75 330 442 132 825 329 451 530Z" fill="url(#grass)"/>
+              <path d="M89 330 442 140 811 329 451 522Z" fill="none" stroke="#dde5b9" stroke-width="1.5" opacity=".65"/>
+              <path d="M126 331 442 165 774 331 451 508Z" fill="#d3cfa4" opacity=".46"/>
+              <path d="M138 331 442 171 762 331 451 501Z" fill="url(#island-top)"/>
+              <path d="M138 331 442 171 762 331 451 501Z" fill="url(#grass)"/>
+            </g>
+
+            <g id="scenery"></g>
+            <g id="plots"></g>
+            <g id="front"></g>
+          </svg>
+        </div>
+
+        <div class="garden-bottom">
+          <span id="page-label"></span>
+        </div>
+      </section>
+
+      <section class="day-card" aria-label="选中日期用量" aria-live="polite">
+        <header class="day-header">
+          <div>
+            <span class="eyebrow">每日收成</span>
+            <strong id="selected-date">—</strong>
+            <span id="today-chip" class="chip" hidden>今天</span>
+          </div>
+          <button id="back-today" class="text-button">回到今天 ↗</button>
+        </header>
+
+        <div class="day-body">
+          <div class="plant-identity">
+            <div class="portrait-frame">
+              <svg id="portrait" viewBox="-55 -88 110 112" aria-hidden="true"></svg>
+            </div>
+            <div>
+              <h2 id="plant-name">等待数据</h2>
+              <span id="plant-stage" class="stage-tag">—</span>
+            </div>
+          </div>
+          <div class="day-total">
+            <strong id="day-total">—</strong>
+            <span>tokens</span>
+            <small id="day-calls">—</small>
+          </div>
+        </div>
+
+        <div class="growth-meter" aria-label="当日作物生长阶段">
+          <div class="growth-track"><div class="growth-fill" id="growth-fill"></div></div>
+          <div class="stage-steps" id="stage-steps">
+            <span>嫩芽</span><span>生长</span><span>成熟</span><span>繁盛</span>
+          </div>
+        </div>
+
+        <div class="token-grid">
+          <div data-token="input"><label><i class="token-dot input"></i>In</label><strong id="day-input">—</strong></div>
+          <div data-token="cache"><label><i class="token-dot cache"></i>Cache</label><strong id="day-cache">—</strong></div>
+          <div data-token="output"><label><i class="token-dot output"></i>Out</label><strong id="day-output">—</strong></div>
+        </div>
+        <div class="day-mix" id="day-mix"></div>
+        <div class="day-foot"><span>缓存命中率 <strong id="day-hit">—</strong></span></div>
+      </section>
+
+      <details class="models-panel" open>
+        <summary>
+          <span class="panel-title">模型用量</span>
+          <span class="summary-chevron">⌄</span>
+        </summary>
+        <div id="models"></div>
+      </details>
+
+      <details class="models-panel requests-panel" open>
+        <summary>
+          <span class="panel-title"><span>实时请求</span><span id="requests-count" class="panel-badge" hidden></span></span>
+          <span class="summary-chevron">⌄</span>
+        </summary>
+        <ol id="requests" class="request-list" tabindex="0" aria-label="当前时段最近 100 条请求，按时间倒序"></ol>
+        <div id="requests-empty" class="empty-text" hidden>当前时段暂无请求</div>
+      </details>
+    </div>
+
+    <section id="collection-view" aria-label="植物图鉴" hidden>
+      <div class="collection-tools">
+        <nav class="category-tabs" aria-label="植物分类">
+          <button data-category="all" class="active" aria-pressed="true">全部</button>
+          <button data-category="蔬菜" aria-pressed="false">蔬菜</button>
+          <button data-category="水果" aria-pressed="false">水果</button>
+          <button data-category="花卉" aria-pressed="false">花卉</button>
+          <button data-category="谷物" aria-pressed="false">谷物</button>
+          <button data-category="草木" aria-pressed="false">草木</button>
+        </nav>
+      </div>
+      <div id="collection-results" class="visually-hidden" role="status"></div>
+      <div id="collection" class="collection-grid"></div>
+      <div id="collection-empty" class="empty-text" hidden>该分类暂无植物。</div>
+    </section>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script src="/plants.js"></script>
+  <script src="/farm.js"></script>
+</body>
+</html>
