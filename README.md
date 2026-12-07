@@ -26,17 +26,23 @@ powershell -NoProfile -File .\install.ps1
 
 完成后重新打开 Antigravity。更新插件时，使用新版安装包重复上述步骤即可，安装脚本会备份旧版本。
 
-## 使用
+## 使用方法
 
-在插件页依次打开 **Installed → Token Farm → UI Plugins → Token Farm → Open in Side Pane**，农场就会显示在编辑器右侧。也可以在对话中输入「打开 Token Farm 农场」，点击返回的入口。
+在 Antigravity 插件页打开 **Token Farm**，进入 **UI Plugins**，点击 **Open in Side Pane** 即可打开农场侧栏。
 
-在「农场」中选择统计周期，悬停或点击作物查看当天用量；模型用量和实时请求位于农场下方。切换到「图鉴」即可浏览植物品种和收集进度。
+在「农场」中切换统计周期，悬停或点击作物查看每日用量。向下滚动可查看模型用量和最近请求；切换到「图鉴」可浏览植物品种及收集状态。
 
-## 数据说明
+## 统计与隐私
 
-用量来自这台电脑上已有的 Antigravity 记录，汇总本机全部对话，按北京时间划分日期。总量为 **In + Cache + Out**。插件无需 API Key，也不会上传用量记录。
+插件会自动汇总本地 Antigravity 记录中的 Token 用量，覆盖当前设备的全部对话。每日统计采用北京时间，总量为 **In + Cache + Out**。
 
-本项目采用 Apache-2.0 许可。数据读取组件基于 Antigravity Token Monitor，第三方来源和许可说明见 [NOTICE](NOTICE.md) 与 [LICENSE](LICENSE)。
+数据读取与统计均在本地完成，无需配置 API Key，不会上传使用记录。
+
+## 开源许可
+
+本项目采用 [Apache-2.0](LICENSE) 许可证。
+
+Token 用量解析基于 [Antigravity Token Monitor](https://github.com/OriginNull/antigravity-token-monitor)，相关声明见 [NOTICE](NOTICE.md)。
 
 <!-- repository-only:start -->
 ## 源码开发
