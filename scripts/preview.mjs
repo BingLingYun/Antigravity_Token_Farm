@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { createUsageProvider, CONVERSATION_ID } from '../src/usage.mjs';
+import { createUsageProvider } from '../src/usage.mjs';
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const root = join(projectRoot, 'src', 'webview');
@@ -30,9 +30,7 @@ const server = http.createServer((req, res) => {
   res.setHeader('Referrer-Policy', 'no-referrer');
   const cookies = (req.headers.cookie || '').split(';').map(s => s.trim());
   if (url.searchParams.get('key') === secret) {
-    const conversationId = url.searchParams.get('conversationId') || '';
-    const location = CONVERSATION_ID.test(conversationId) ? '/?conversationId=' + encodeURIComponent(conversationId) : '/';
-    res.writeHead(303, { Location: location, 'Set-Cookie': `farm_preview=${secret}; HttpOnly; SameSite=Strict; Path=/` });
+    res.writeHead(303, { Location: '/', 'Set-Cookie': `farm_preview=${secret}; HttpOnly; SameSite=Strict; Path=/` });
     res.end(); return;
   }
   if (!cookies.includes(`farm_preview=${secret}`)) {
@@ -44,9 +42,8 @@ const server = http.createServer((req, res) => {
     if (url.pathname === '/api/farm') {
       const range = url.searchParams.get('range') || '30d';
       const scope = url.searchParams.get('scope') || 'all';
-      const conversationId = url.searchParams.get('conversationId') || '';
-      if (!['today', '7d', '30d', 'all'].includes(range) || !['all', 'current'].includes(scope) || (conversationId && !CONVERSATION_ID.test(conversationId))) { res.writeHead(400); res.end(); return; }
-      const data = snapshot(range, scope, conversationId);
+      if (!['today', '7d', '30d', 'all'].includes(range) || scope !== 'all') { res.writeHead(400); res.end(); return; }
+      const data = snapshot(range);
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify(data)); return;
     }

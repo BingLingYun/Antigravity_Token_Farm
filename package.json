@@ -11,7 +11,6 @@
     "pretest": "node scripts/build.mjs",
     "test": "node --test tests/plugin.test.mjs tests/sdk.test.mjs tests/usage.test.mjs",
     "preview": "node scripts/preview.mjs",
-    "package": "node scripts/run-powershell.mjs package.ps1",
-    "package:source": "node scripts/run-powershell.mjs package-source.ps1"
+    "package": "node scripts/run-powershell.mjs"
   }
 }

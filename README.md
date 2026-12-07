@@ -40,9 +40,7 @@ powershell -NoProfile -File .\install.ps1
 
 ## 开源许可
 
-本项目采用 [Apache-2.0](LICENSE) 许可证。
-
-Token 用量解析基于 [Antigravity Token Monitor](https://github.com/OriginNull/antigravity-token-monitor)，相关声明见 [NOTICE](NOTICE.md)。
+本项目采用 [Apache-2.0](LICENSE) 许可证，第三方组件声明见 [NOTICE](NOTICE.md)。
 
 <!-- repository-only:start -->
 ## 源码开发
@@ -53,10 +51,9 @@ Token 用量解析基于 [Antigravity Token Monitor](https://github.com/OriginNu
 npm test                 # 构建并运行检查
 npm run preview          # 在浏览器中预览
 npm run package          # 生成 Windows 插件安装包
-npm run package:source   # 生成可上传 GitHub 的干净源码包
 ```
 
-安装包输出到 `dist/`。源码包名为 `antigravity-token-farm-1.0.0-source.zip`，用于保存或上传仓库源码；安装插件请使用不带 `-source` 的 ZIP。
+安装包输出到 `dist/`。源码可通过 GitHub 的 **Code → Download ZIP** 下载，解压后运行上述命令即可构建插件。
 
 目录结构、开发流程见 [开发说明](docs/development.md)，统计定义见 [数据说明](docs/data.md)。
 <!-- repository-only:end -->
