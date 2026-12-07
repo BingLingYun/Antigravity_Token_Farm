@@ -1,6 +1,9 @@
 # Token Farm
 
-Token Farm 是一款运行在 Antigravity 编辑器侧栏中的像素农场插件。每天产生 Token 用量后，农场会种下一株植物，并随着当天用量的增加逐渐长大。你可以查看每天的使用情况，也可以收集不同品种的植物。
+Antigravity 侧栏中的像素农场。每天使用 Token，就会种下一株植物；用量越多，作物越大。
+
+- 收集 100 种植物，支持分类浏览。
+- 按今日、7 天、30 天或全部记录查看用量、模型统计和最近 100 条请求。
 
 ## 界面预览
 
@@ -8,48 +11,38 @@ Token Farm 是一款运行在 Antigravity 编辑器侧栏中的像素农场插�
 | :---: | :---: |
 | [<img src="plugin/assets/preview-farm.png" width="360" alt="每日农场界面预览">](plugin/assets/preview-farm.png?raw=true) | [<img src="plugin/assets/preview-collection.png" width="360" alt="植物图鉴界面预览">](plugin/assets/preview-collection.png?raw=true) |
 
-## 主要功能
-
-- **每日农场**：每天一株作物，大小反映用量；悬停查看明细，点击查看当天详情。
-- **植物图鉴**：共 100 种植物，涵盖蔬菜、水果、花卉、谷物和草木，支持分类浏览与收集进度。
-- **用量统计**：按今日、7 天、30 天或全部记录查看 Token 总量、模型用量和最近 100 条请求，数据自动更新。
-
 ## 安装
 
-以下步骤适用于 Windows。安装前请准备支持 Sidecar 面板的 Antigravity 和 Node.js 18 或以上版本，确保在终端运行 `node --version` 能显示版本号。
+需要 Windows、支持 Sidecar 面板的 Antigravity 和 Node.js 18+。
 
-关闭 Antigravity，解压 `antigravity-token-farm-1.0.0.zip` 安装包，进入 `antigravity-token-farm` 文件夹。在该文件夹中打开 PowerShell，执行：
+关闭 Antigravity，解压安装包，在 `antigravity-token-farm` 文件夹中打开 PowerShell：
 
 ```powershell
 powershell -NoProfile -File .\install.ps1
 ```
 
-完成后重新打开 Antigravity。更新插件时，使用新版安装包重复上述步骤即可，安装脚本会备份旧版本。
+完成后重新打开 Antigravity。更新时重复安装即可。
 
-## 使用方法
+## 使用
 
-在 Antigravity 插件页打开 **Token Farm**，进入 **UI Plugins**，点击 **Open in Side Pane** 即可打开农场侧栏。
+在插件页依次打开 **Token Farm → UI Plugins → Open in Side Pane**。
 
-在「农场」中切换统计周期，悬停或点击作物查看每日用量。向下滚动可查看模型用量和最近请求；切换到「图鉴」可浏览植物品种及收集状态。
-
-## 统计说明
-
-插件会自动汇总当前 Antigravity 配置下各个对话的本地 Token 记录。每日统计采用北京时间，总量为 **In + Cache + Out**。
-
-## 开源许可
-
-本项目采用 [Apache-2.0](LICENSE) 许可证。
+悬停或点击作物查看当天用量，切换「图鉴」浏览植物。
 
 <!-- repository-only:start -->
 ## 从源码构建
 
-项目使用原生 JavaScript，无需安装额外的 npm 依赖。克隆或解压源码后，在项目根目录运行：
+下载源码后，在项目根目录运行：
 
 ```powershell
-npm run build            # 构建插件目录
-npm run package          # 生成 Windows 插件安装包
+npm run build    # 构建插件目录
+npm run package  # 生成 Windows 安装包
 ```
 
-安装包输出到 `dist/`。源码可通过 GitHub 的 **Code → Download ZIP** 下载，解压后运行上述命令即可构建插件。
+安装包位于 `dist/`。
 
 <!-- repository-only:end -->
+
+## 许可
+
+[Apache-2.0](LICENSE)
