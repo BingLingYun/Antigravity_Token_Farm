@@ -4,9 +4,13 @@ Token Farm 是一款运行在 Antigravity 编辑器侧栏中的像素农场插�
 
 ## 界面预览
 
-| 每日农场 | 植物图鉴 |
-| :---: | :---: |
-| ![每日农场界面预览](plugin/assets/preview-farm.png) | ![植物图鉴界面预览](plugin/assets/preview-collection.png) |
+**每日农场**
+
+[![每日农场界面预览](plugin/assets/preview-farm.png)](plugin/assets/preview-farm.png?raw=true)
+
+**植物图鉴**
+
+[![植物图鉴界面预览](plugin/assets/preview-collection.png)](plugin/assets/preview-collection.png?raw=true)
 
 ## 主要功能
 
